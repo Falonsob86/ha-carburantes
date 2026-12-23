@@ -42,5 +42,15 @@
       "sin_estaciones": "El Ministerio no ha devuelto gasolineras para esos municipios. Inténtalo más tarde.",
       "reconfigure_successful": "Gasolineras actualizadas."
     }
+  },
+  "issues": {
+    "sin_datos": {
+      "title": "Carburantes: sin datos nuevos",
+      "description": "Hace más de 24 horas que no llega ningún precio. Se muestran los últimos guardados. Comprueba la conexión a Internet y el registro de Home Assistant. El aviso desaparece solo cuando vuelvan los datos."
+    },
+    "gasolineras_sin_datos": {
+      "title": "Carburantes: gasolineras sin datos",
+      "description": "Hace más de 24 horas que no hay precio de: {nombres}. Puede que hayan cerrado o ya no vendan este combustible. Si es así, usa Reconfigurar en la integración para cambiarlas. El aviso desaparece solo cuando vuelvan los datos."
+    }
   }
 }

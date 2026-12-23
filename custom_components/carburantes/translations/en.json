@@ -42,5 +42,15 @@
       "sin_estaciones": "The Ministry returned no gas stations for those municipalities. Try again later.",
       "reconfigure_successful": "Gas stations updated."
     }
+  },
+  "issues": {
+    "sin_datos": {
+      "title": "Carburantes: no new data",
+      "description": "No prices have been received for more than 24 hours. The last saved ones are shown. Check your Internet connection and the Home Assistant log. This warning clears itself when data comes back."
+    },
+    "gasolineras_sin_datos": {
+      "title": "Carburantes: gas stations without data",
+      "description": "No price for more than 24 hours from: {nombres}. They may have closed or stopped selling this fuel. If so, use Reconfigure on the integration to change them. This warning clears itself when data comes back."
+    }
   }
 }

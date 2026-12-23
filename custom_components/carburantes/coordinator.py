@@ -4,6 +4,7 @@ from datetime import timedelta
 
 import aiohttp
 
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -18,6 +19,7 @@ INTERVALO = timedelta(hours=1)
 INTERVALO_REINTENTO = timedelta(minutes=5)
 MAX_REINTENTOS = 3
 DIAS_HISTORIAL = 400
+LIMITE_AVISO = timedelta(hours=24)
 
 
 class CarburantesCoordinator(DataUpdateCoordinator):
@@ -45,6 +47,7 @@ class CarburantesCoordinator(DataUpdateCoordinator):
         )
         self._cargado = False
         self._reintentos = 0
+        self._arranque = dt_util.utcnow()
 
     async def _cargar_almacen(self):
         """Carga los últimos precios buenos y el historial guardados en disco."""
@@ -195,4 +198,34 @@ class CarburantesCoordinator(DataUpdateCoordinator):
         if atrasadas:
             _LOGGER.warning("Sin dato nuevo para %s; se mantiene el último", atrasadas)
         self._programar_reintento(bool(atrasadas))
+        self._revisar_avisos()
         return dict(self.precios)
+
+    def _revisar_avisos(self):
+        """Crea o quita los avisos de Reparaciones según la edad de cada dato."""
+        ahora = dt_util.utcnow()
+        viejas = []
+        for id_est in self.estaciones:
+            lectura = dt_util.parse_datetime(self.ultima_lectura.get(id_est) or "")
+            if ahora - (lectura or self._arranque) > LIMITE_AVISO:
+                viejas.append(id_est)
+        todas = len(viejas) == len(self.estaciones)
+        nombres = ", ".join(str(self.estaciones[i][0]) for i in viejas)
+        avisos = (
+            ("sin_datos", bool(viejas) and todas),
+            ("gasolineras_sin_datos", bool(viejas) and not todas),
+        )
+        for clave, activo in avisos:
+            aviso_id = f"{clave}_{self.config_entry.entry_id}"
+            if activo:
+                ir.async_create_issue(
+                    self.hass,
+                    DOMAIN,
+                    aviso_id,
+                    is_fixable=False,
+                    severity=ir.IssueSeverity.WARNING,
+                    translation_key=clave,
+                    translation_placeholders={"nombres": nombres},
+                )
+            else:
+                ir.async_delete_issue(self.hass, DOMAIN, aviso_id)
