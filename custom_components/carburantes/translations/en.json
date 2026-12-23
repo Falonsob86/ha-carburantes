@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fuel prices",
+        "description": "Choose the province and the fuel.",
+        "data": {
+          "provincia": "Province",
+          "combustible": "Fuel"
+        }
+      },
+      "municipios": {
+        "title": "Municipalities",
+        "description": "Choose one or more municipalities.",
+        "data": {
+          "municipios": "Municipalities"
+        }
+      },
+      "estaciones": {
+        "title": "Gas stations",
+        "description": "Choose the gas stations you want to follow.",
+        "data": {
+          "estaciones": "Gas stations"
+        }
+      },
+      "nombres": {
+        "title": "Names",
+        "description": "Give each gas station a short name. The station code is shown next to each field:\n\n{lista}"
+      },
+      "descuentos": {
+        "title": "Discounts",
+        "description": "Discount in cents per litre you get at each gas station (0 if none). The station code is shown next to each field:\n\n{lista}"
+      }
+    },
+    "error": {
+      "sin_seleccion": "Choose at least one option.",
+      "provincia_no_valida": "Choose a province from the list."
+    },
+    "abort": {
+      "already_configured": "That province and fuel are already configured.",
+      "cannot_connect": "Could not connect to the Ministry. Try again later.",
+      "sin_estaciones": "The Ministry returned no gas stations for those municipalities. Try again later.",
+      "reconfigure_successful": "Gas stations updated."
+    }
+  }
+}

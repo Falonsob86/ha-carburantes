@@ -1,0 +1,13 @@
+{
+  "domain": "carburantes",
+  "name": "Carburantes",
+  "codeowners": ["@Falonsob86"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Falonsob86/ha-carburantes",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Falonsob86/ha-carburantes/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

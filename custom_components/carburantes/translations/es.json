@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Carburantes",
+        "description": "Elige la provincia y el combustible.",
+        "data": {
+          "provincia": "Provincia",
+          "combustible": "Combustible"
+        }
+      },
+      "municipios": {
+        "title": "Municipios",
+        "description": "Elige uno o varios municipios.",
+        "data": {
+          "municipios": "Municipios"
+        }
+      },
+      "estaciones": {
+        "title": "Gasolineras",
+        "description": "Elige las gasolineras que quieres seguir.",
+        "data": {
+          "estaciones": "Gasolineras"
+        }
+      },
+      "nombres": {
+        "title": "Nombres",
+        "description": "Ponle un nombre corto a cada gasolinera. A la izquierda de cada campo ves el código de la estación:\n\n{lista}"
+      },
+      "descuentos": {
+        "title": "Descuentos",
+        "description": "Descuento en céntimos por litro que tienes en cada gasolinera (0 si no tienes ninguno). A la izquierda de cada campo ves el código de la estación:\n\n{lista}"
+      }
+    },
+    "error": {
+      "sin_seleccion": "Elige al menos una opción.",
+      "provincia_no_valida": "Elige una provincia de la lista."
+    },
+    "abort": {
+      "already_configured": "Esa provincia y ese combustible ya están configurados.",
+      "cannot_connect": "No se pudo conectar con el Ministerio. Inténtalo más tarde.",
+      "sin_estaciones": "El Ministerio no ha devuelto gasolineras para esos municipios. Inténtalo más tarde.",
+      "reconfigure_successful": "Gasolineras actualizadas."
+    }
+  }
+}
