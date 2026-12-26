@@ -85,6 +85,8 @@ class SensorPrecio(CoordinatorEntity, SensorEntity):
     def extra_state_attributes(self):
         precio = (self.coordinator.data or {}).get(self._id_est)
         atributos = {
+            "direccion": self.coordinator.direcciones.get(self._id_est, ("", ""))[0],
+            "localidad": self.coordinator.direcciones.get(self._id_est, ("", ""))[1],
             "ultima_lectura": self.coordinator.ultima_lectura.get(self._id_est),
             "descuento_cts": _descuento(self.coordinator, self._id_est),
             "precio_con_descuento": (
