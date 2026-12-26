@@ -26,6 +26,14 @@ def _dispositivo(entry):
     )
 
 
+def _dispositivo_gasolinera(entry, id_est, nombre):
+    return DeviceInfo(
+        identifiers={(DOMAIN, f"{entry.entry_id}_{id_est}")},
+        name=nombre,
+        entry_type=DeviceEntryType.SERVICE,
+    )
+
+
 def _dato_reciente(coordinator, id_est):
     """False si la última lectura buena es de hace más de HORAS_DATO_VIEJO horas."""
     lectura = dt_util.parse_datetime(coordinator.ultima_lectura.get(id_est) or "")
@@ -75,7 +83,7 @@ class SensorPrecio(CoordinatorEntity, SensorEntity):
         self._attr_name = f"{combustible} {nombre}"
         self._attr_unique_id = f"{entry.entry_id}_{id_est}"
         self._attr_native_unit_of_measurement = unidad
-        self._attr_device_info = _dispositivo(entry)
+        self._attr_device_info = _dispositivo_gasolinera(entry, id_est, nombre)
 
     @property
     def native_value(self):
