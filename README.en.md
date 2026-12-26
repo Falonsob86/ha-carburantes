@@ -6,6 +6,10 @@ Pick your province, the fuel and the stations you care about, and the integratio
 
 Versión en español: [README.md](README.md)
 
+![Card example](https://raw.githubusercontent.com/Falonsob86/ha-carburantes/main/docs/card.png)
+
+*Example from my dashboard. This card is not included in the integration.*
+
 ## Features
 
 - **11 fuels:** gasoline 95 (E5, E10, Premium, E85), gasoline 98 (E5, E10), diesel A, premium diesel, LPG, CNG and AdBlue.

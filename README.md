@@ -6,6 +6,10 @@ English version: [README.en.md](README.en.md)
 
 Eliges la provincia, el combustible y las gasolineras que te interesan, y la integración crea un sensor de precio por cada una, un sensor con la más barata y un sensor de tendencia con el histórico.
 
+![Ejemplo de card](https://raw.githubusercontent.com/Falonsob86/ha-carburantes/main/docs/card.png)
+
+*Ejemplo de mi panel. Esta card no viene incluida en la integración.*
+
 ## Qué ofrece
 
 - **11 combustibles:** gasolina 95 (E5, E10, Premium, E85), gasolina 98 (E5, E10), gasóleo A, gasóleo Premium, GLP, GNC y AdBlue.
