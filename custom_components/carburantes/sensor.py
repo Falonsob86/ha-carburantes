@@ -2,7 +2,9 @@
 from datetime import timedelta
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
+from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.helpers.event import async_track_time_change
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
@@ -15,6 +17,7 @@ from .const import (
     UNIDAD_DEFECTO,
     UNIDADES,
 )
+from .horario import esta_abierta
 from .tendencia import calcular, serie_diaria
 
 
@@ -53,6 +56,28 @@ def _con_descuento(coordinator, id_est, precio):
     return round(precio - _descuento(coordinator, id_est) / 100, 3)
 
 
+def _abierta(coordinator, id_est):
+    """True/False según el horario de la gasolinera; None si no se sabe."""
+    return esta_abierta(coordinator.horarios.get(id_est), dt_util.now())
+
+
+class _RefrescaHorario:
+    """Vuelve a escribir el estado cada 5 minutos para actualizar «abierta»."""
+
+    async def async_added_to_hass(self):
+        await super().async_added_to_hass()
+
+        @callback
+        def refrescar(_ahora):
+            self.async_write_ha_state()
+
+        self.async_on_remove(
+            async_track_time_change(
+                self.hass, refrescar, minute=range(0, 60, 5), second=0
+            )
+        )
+
+
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
     clave = entry.data[CONF_COMBUSTIBLE]
@@ -70,7 +95,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities(entidades)
 
 
-class SensorPrecio(CoordinatorEntity, SensorEntity):
+class SensorPrecio(_RefrescaHorario, CoordinatorEntity, SensorEntity):
     """Precio de un combustible en una estación."""
 
     _attr_has_entity_name = False
@@ -95,6 +120,8 @@ class SensorPrecio(CoordinatorEntity, SensorEntity):
         atributos = {
             "direccion": self.coordinator.direcciones.get(self._id_est, ("", ""))[0],
             "localidad": self.coordinator.direcciones.get(self._id_est, ("", ""))[1],
+            "horario": self.coordinator.horarios.get(self._id_est),
+            "abierta": _abierta(self.coordinator, self._id_est),
             "ultima_lectura": self.coordinator.ultima_lectura.get(self._id_est),
             "descuento_cts": _descuento(self.coordinator, self._id_est),
             "precio_con_descuento": (
@@ -114,7 +141,7 @@ class SensorPrecio(CoordinatorEntity, SensorEntity):
         return atributos
 
 
-class SensorMasBarata(CoordinatorEntity, SensorEntity):
+class SensorMasBarata(_RefrescaHorario, CoordinatorEntity, SensorEntity):
     """Precio más bajo (con descuento) de las estaciones de la entrada y cuál es."""
 
     _attr_has_entity_name = False
@@ -171,12 +198,15 @@ class SensorMasBarata(CoordinatorEntity, SensorEntity):
                 "diferencia": round(p - minimo, 3),
                 "precio_surtidor": c.data[i],
                 "descuento_cts": _descuento(c, i),
+                "abierta": _abierta(c, i),
             }
             for i, p in sorted(precios.items(), key=lambda x: x[1])
         ]
         return {
             "gasolinera": c.estaciones[id_est][0],
             "id_estacion": id_est,
+            "horario": c.horarios.get(id_est),
+            "abierta": _abierta(c, id_est),
             "ultima_lectura": c.ultima_lectura.get(id_est),
             "precio_surtidor": c.data[id_est],
             "descuento_cts": _descuento(c, id_est),

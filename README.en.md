@@ -63,6 +63,8 @@ For each chosen station:
   - `descuento_cts`: your discount at that station, in cents per litre (0 if none).
   - `precio_con_descuento`: the pump price minus the discount.
   - `ultima_lectura`: UTC date and time of the last good reading of that price.
+  - `horario`: opening hours as published by the Ministry.
+  - `abierta` (open): `true` or `false` according to those hours and the Home Assistant time, checked every 5 minutes. Empty if there are no hours or they cannot be understood. Public holidays are not taken into account.
   - `vs_ayer` and `vs_semana`: difference in cents against yesterday's price and the price seven days ago. Positive if it went up. Empty if there is no stored data for that day.
   - `min_mes`: the lowest price of the current month, in the fuel's unit.
   - `var_mes`: difference in cents between the first price of the month and the current one.
@@ -77,12 +79,13 @@ For each entry:
 - `<Fuel> más barata` (cheapest). State: the lowest price among the stations of the entry, with your discount already applied. Attributes:
   - `gasolinera`: name of the cheapest station.
   - `id_estacion`: official code of that station.
+  - `horario` and `abierta`: those of the cheapest station. Being closed does not change which one is chosen.
   - `precio_surtidor`: price of the cheapest station without discount.
   - `descuento_cts`: discount of the cheapest station, in cents per litre.
   - `precio_medio`: average of the discounted prices of the stations that currently have a price.
   - `ahorro_vs_media_cts`: difference against that average, in cents.
   - `estaciones_con_precio`: how many stations have a price right now.
-  - `ranking`: list sorted by discounted price. Each row has `estacion`, `precio` (discounted), `diferencia` against the cheapest, `precio_surtidor` and `descuento_cts`. It is not stored in the Home Assistant history.
+  - `ranking`: list sorted by discounted price. Each row has `estacion`, `precio` (discounted), `diferencia` against the cheapest, `precio_surtidor`, `descuento_cts` and `abierta`. It is not stored in the Home Assistant history.
   - `ultima_lectura`.
   - `sin_dato_reciente`: list of stations left out because their last good reading is more than 24 hours old.
 - `<Fuel> tendencia` (trend). State: how many days are stored in the history. Attributes:

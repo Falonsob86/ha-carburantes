@@ -63,6 +63,8 @@ Por cada gasolinera elegida:
   - `descuento_cts`: tu descuento en esa gasolinera, en céntimos por litro (0 si no tienes).
   - `precio_con_descuento`: el precio de surtidor menos el descuento.
   - `ultima_lectura`: fecha y hora UTC de la última lectura buena de ese precio.
+  - `horario`: el horario tal como lo publica el Ministerio.
+  - `abierta`: `true` o `false` según ese horario y la hora de Home Assistant, revisado cada 5 minutos. Queda vacío si no hay horario o no se entiende. No tiene en cuenta los festivos.
   - `vs_ayer` y `vs_semana`: diferencia en céntimos con el precio de ayer y con el de hace siete días. Positivo si ha subido. Quedan vacíos si ese día no hay dato guardado.
   - `min_mes`: el precio más bajo del mes en curso, en la unidad del combustible.
   - `var_mes`: diferencia en céntimos entre el primer precio del mes y el actual.
@@ -77,12 +79,13 @@ Por cada entrada:
 - `<Combustible> más barata`. Estado: el precio más bajo de las gasolineras de la entrada, ya con tu descuento aplicado. Atributos:
   - `gasolinera`: nombre de la más barata.
   - `id_estacion`: código oficial de esa estación.
+  - `horario` y `abierta`: los de la más barata. Que esté cerrada no cambia cuál se elige.
   - `precio_surtidor`: precio de la más barata sin descuento.
   - `descuento_cts`: descuento de la más barata, en céntimos por litro.
   - `precio_medio`: media de los precios con descuento de las gasolineras con precio.
   - `ahorro_vs_media_cts`: diferencia con esa media, en céntimos.
   - `estaciones_con_precio`: cuántas gasolineras tienen precio ahora.
-  - `ranking`: lista ordenada por precio con descuento. Cada línea trae `estacion`, `precio` (con descuento), `diferencia` respecto a la más barata, `precio_surtidor` y `descuento_cts`. No se guarda en el historial de Home Assistant.
+  - `ranking`: lista ordenada por precio con descuento. Cada línea trae `estacion`, `precio` (con descuento), `diferencia` respecto a la más barata, `precio_surtidor`, `descuento_cts` y `abierta`. No se guarda en el historial de Home Assistant.
   - `ultima_lectura`.
   - `sin_dato_reciente`: lista de gasolineras que no se tienen en cuenta porque su última lectura buena tiene más de 24 horas.
 - `<Combustible> tendencia`. Estado: cuántos días hay guardados en el histórico. Atributos:

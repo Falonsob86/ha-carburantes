@@ -39,6 +39,7 @@ class CarburantesCoordinator(DataUpdateCoordinator):
         self.precios = {}
         self.ultima_lectura = {}
         self.direcciones = {}
+        self.horarios = {}
         self.historial = {}
         self._store = Store(
             hass, STORAGE_VERSION, f"{DOMAIN}_precios_{provincia}_{combustible}"
@@ -114,6 +115,7 @@ class CarburantesCoordinator(DataUpdateCoordinator):
             id_est = est.get("IDEESS")
             texto = est.get(self.campo_precio)
             self.direcciones[id_est] = (est.get("Dirección"), est.get("Localidad"))
+            self.horarios[id_est] = est.get("Horario")
             if id_est not in self.estaciones or not texto:
                 continue
             try:
